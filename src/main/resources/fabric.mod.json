@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "plaincraft_soundengine_concurrency_guard",
+  "version": "${version}",
+  "name": "PlainCraft SoundEngine Concurrency Guard",
+  "description": "Serializes SoundEngine public entry points onto the client thread and snapshot-iterates its read-only sound lists, preventing ConcurrentModificationException crashes caused by mods that call play() from worker threads.",
+  "authors": ["PlainCraft"],
+  "environment": "client",
+  "mixins": [
+    "plaincraft-soundengine-concurrency-guard.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  }
+}
