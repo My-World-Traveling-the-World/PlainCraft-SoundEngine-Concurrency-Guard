@@ -136,8 +136,9 @@ public abstract class SoundEngineConcurrencyMixin {
 
     // ==================== 第 1 层：公有入口编组 ====================
 
+    // 动态环绕在默认顺序（1000）直接丢弃异步音效。先把请求转交客户端，再让它按正常流程处理。
     @Inject(method = "play(Lnet/minecraft/client/resources/sounds/SoundInstance;)V",
-            at = @At("HEAD"), cancellable = true)
+            at = @At("HEAD"), cancellable = true, order = 900)
     private void plaincraft$marshalPlay(SoundInstance instance, CallbackInfo ci) {
         SoundEngine self = (SoundEngine) (Object) this;
         if (plaincraft$marshal(() -> self.play(instance))) {

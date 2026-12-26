@@ -16,6 +16,8 @@
 
 ## 解决的问题
 
+与动态环绕同时启用时，`play` 的 `HEAD` 注入顺序取 900。RuOK 等工作线程提交的播放请求先转交客户端线程，随后由动态环绕按正常流程处理。客户端线程直接播放。
+
 解决 **Sound Physics Perfected**（如 `1.17.0-alpha`）等音频模组在后台工作线程异步调用 `SoundEngine.play()` 时，与渲染/客户端主线程的 `SoundEngine.tickNonPaused()` 并发读写非线程安全集合（如 `ArrayList` 类型的 `tickingSounds` 与 `queuedTickableSounds`）导致的 `ConcurrentModificationException` 客户端崩溃问题。
 
 ## 目标模组与运行端
