@@ -25,7 +25,7 @@
 | 项 | 值 |
 | --- | --- |
 | 模组 ID | `plaincraft_soundengine_concurrency_guard` |
-| 当前版本 | `0.1.0-soundengine-concurrency-guard` |
+| 当前版本 | `0.1.1-soundengine-concurrency-guard` |
 | 目标范围 | 原版 `net.minecraft.client.sounds.SoundEngine`（针对跨线程调用声音播放的模组，如 `sound_physics_perfected`） |
 | 运行端（`environment`） | `client`（仅客户端） |
 | 许可证 | 未在 `fabric.mod.json` 中声明 |
@@ -47,6 +47,12 @@ flowchart TD
     B -->|"否 (工作线程)"| D["client.execute() 非阻塞入队至主线程并 cancel 当前调用"]
     E["SoundEngine.tickNonPaused()"] --> F["tickingSounds / queuedTickableSounds 通过 new ArrayList 快照遍历"]
 ```
+
+## 0.1.1 音效兼容
+
+Sound Physics Perfected 1.17.0-alpha 的异步播放队列在同一刻会有多个写入线程。写入时与消费端使用同一把列表锁。语音聊天重建 OpenAL 上下文时，旧混响槽和滤波器的编号失效，重新初始化时从空句柄开始。
+
+Dynamic Surroundings 0.4.9 成功启用辅助发送通道时，由它处理游戏上下文的混响，Sound Physics Perfected 继续处理射线定位和遮挡。增强处理关闭后，后者恢复混响。低通增益、声源属性和混响参数会检查非有限数值。兼容注入使用独立的可选 Mixin 配置。
 
 ## 依赖关系
 

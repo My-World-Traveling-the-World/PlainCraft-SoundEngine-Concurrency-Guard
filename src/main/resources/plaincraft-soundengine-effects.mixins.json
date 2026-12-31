@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "package": "local.plaincraft.soundengineguard.effects",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "RaycastQueueMixin",
+    "ReverbMixin",
+    "EnhancedAudioMixin",
+    "LowPassMixin",
+    "SourcePropertyMixin"
+  ],
+  "injectors": { "defaultRequire": 0 }
+}
