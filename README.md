@@ -1,18 +1,8 @@
-<div align="center">
+# ![云游四海 · 音效引擎兼容 · SOUND ENGINE](docs/plaincraft-cover.png)
 
-# PlainCraft SoundEngine Concurrency Guard
+**[云游四海](https://github.com/My-World-Traveling-the-World)**　·　Minecraft 1.21.1　·　Fabric 客户端　·　Java 21　·　`0.1.1-soundengine-concurrency-guard`
 
-**客户端音频引擎线程编组与快照遍历防崩护栏（Minecraft 1.21.1 · Fabric）**
-
-![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62B47A?style=flat-square)
-![Fabric Loader](https://img.shields.io/badge/Loader-Fabric-DBD0B4?style=flat-square)
-![Environment Client](https://img.shields.io/badge/Environment-Client-5B9BD5?style=flat-square)
-![Java 21+](https://img.shields.io/badge/Java-21%2B-ED8B00?style=flat-square)
-![License 未声明](https://img.shields.io/badge/License-%E6%9C%AA%E5%A3%B0%E6%98%8E-lightgrey?style=flat-square)
-[![GitHub Stars](https://img.shields.io/github/stars/My-World-Traveling-the-World/PlainCraft-SoundEngine-Concurrency-Guard?style=flat-square)](https://github.com/My-World-Traveling-the-World/PlainCraft-SoundEngine-Concurrency-Guard/stargazers)
-[![GitHub Issues](https://img.shields.io/github/issues/My-World-Traveling-the-World/PlainCraft-SoundEngine-Concurrency-Guard?style=flat-square)](https://github.com/My-World-Traveling-the-World/PlainCraft-SoundEngine-Concurrency-Guard/issues)
-
-</div>
+多个音效同时开始或结束时，播放队列按顺序更新。搭配环境音效和声学模组时，根据辅助通道的实际状态分配混响与遮挡计算。
 
 ## 解决的问题
 
@@ -75,12 +65,7 @@ Dynamic Surroundings 0.4.9 成功启用辅助发送通道时，由它处理游�
 ## 整合包当前状态
 
 - 作为整合包客户端常驻音频并发稳定护栏启用。
+
 ---
 
-## 🧩 云游四海生态
-
-本项目属于 **[云游四海（PlainCraft）](https://github.com/My-World-Traveling-the-World)** Minecraft 1.21.1 Fabric 开源模组生态：
-
-- 🌏 **[云游四海组织主页](https://github.com/My-World-Traveling-the-World)** — 全生态 44 个公开模组/组件索引与世界生成架构总览
-- 🔌 **[PlainCraft-Worldgen-API](https://github.com/My-World-Traveling-the-World/PlainCraft-Worldgen-API)** — 公共世界生成与负载协同前置契约（`roadweaver_api`）
-- 🌊 **[Streams-Reflowing](https://github.com/My-World-Traveling-the-World/Streams-Reflowing)** → 🏯 **[PlainCraft-Great-Wall](https://github.com/My-World-Traveling-the-World/PlainCraft-Great-Wall)** → 🛤️ **[Roadweaver-Remastered](https://github.com/My-World-Traveling-the-World/Roadweaver-Remastered)** — 主世界严格串行生成核心三部曲
+[云游四海主页](https://github.com/My-World-Traveling-the-World)　·　[公开项目目录](https://github.com/My-World-Traveling-the-World/.github/blob/main/README.md)
